@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        background:
+            linear-gradient(135deg, rgba(236, 254, 255, 0.95) 0%, rgba(248, 250, 252, 0.96) 28%, rgba(250, 245, 255, 0.92) 62%, rgba(255, 247, 237, 0.82) 100%),
+            radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.18), transparent 30rem),
+            radial-gradient(circle at 88% 10%, rgba(168, 85, 247, 0.16), transparent 32rem),
+            radial-gradient(circle at 75% 72%, rgba(244, 114, 182, 0.11), transparent 30rem),
+            radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.10), transparent 28rem),
+            #f8fafc;
+        background-attachment: fixed;
+    }
+}

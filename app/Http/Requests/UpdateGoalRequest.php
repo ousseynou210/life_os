@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateGoalRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        $goal = $this->route('goal');
+
+        return $goal && $goal->user_id === $this->user()->id;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'title'  => ['sometimes', 'required', 'string', 'max:200'],
+            'target' => ['sometimes', 'required', 'numeric', 'min:0.01'],
+            'unit'   => ['sometimes', 'required', 'string', 'max:50'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required'  => "Le titre de l'objectif est obligatoire.",
+            'title.max'       => 'Le titre ne peut pas dépasser 200 caractères.',
+            'target.required' => 'La valeur cible est obligatoire.',
+            'target.numeric'  => 'La valeur cible doit être un nombre.',
+            'target.min'      => 'La valeur cible doit être supérieure à 0.',
+            'unit.required'   => "L'unité est obligatoire.",
+            'unit.max'        => "L'unité ne peut pas dépasser 50 caractères.",
+        ];
+    }
+}
